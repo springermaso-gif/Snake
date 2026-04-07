@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Snake Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-bg"></div>
+  <main class="app" aria-live="polite">
+    <header class="topbar panel">
+      <h1>Neon Snake Arcade</h1>
+      <div class="topbar-actions">
+        <button id="btnMute" class="btn ghost" aria-pressed="false">🔊 Sound</button>
+        <button id="btnPause" class="btn ghost">⏸ Pause</button>
+      </div>
+    </header>
+
+    <section id="hud" class="hud panel hidden">
+      <div><span class="label">Mode</span><strong id="hudMode">Classic</strong></div>
+      <div><span class="label">Score</span><strong id="hudScore">0</strong></div>
+      <div><span class="label">Best</span><strong id="hudBest">0</strong></div>
+      <div><span class="label">Time</span><strong id="hudTime">0.0s</strong></div>
+      <div><span class="label">Combo</span><strong id="hudCombo">x1</strong></div>
+      <div><span class="label">Level</span><strong id="hudLevel">-</strong></div>
+    </section>
+
+    <section class="game-shell panel">
+      <canvas id="gameCanvas" width="640" height="640" aria-label="Snake game board"></canvas>
+      <div class="touch-pad" id="touchPad" aria-label="Touch controls">
+        <button data-dir="up">↑</button>
+        <div class="mid-row">
+          <button data-dir="left">←</button>
+          <button data-dir="down">↓</button>
+          <button data-dir="right">→</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mainMenu" class="overlay active">
+      <div class="menu-card panel">
+        <h2>Main Menu</h2>
+        <p class="subtitle">A modern snake challenge with unlocks, achievements, and chaos.</p>
+        <div class="menu-grid">
+          <button id="btnPlay" class="btn primary">Play</button>
+          <button id="btnModes" class="btn">Mode Select</button>
+          <button id="btnSettings" class="btn">Settings</button>
+          <button id="btnStats" class="btn">Stats</button>
+          <button id="btnControls" class="btn">Controls Help</button>
+          <button id="btnCredits" class="btn">Credits</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="modeMenu" class="overlay hidden">
+      <div class="menu-card panel wide">
+        <h2>Select Mode</h2>
+        <div id="modeList" class="mode-list"></div>
+        <button class="btn" data-close="modeMenu">Back</button>
+      </div>
+    </section>
+
+    <section id="settingsMenu" class="overlay hidden">
+      <div class="menu-card panel">
+        <h2>Settings</h2>
+        <label>Speed
+          <input id="setSpeed" type="range" min="6" max="20" step="1" />
+        </label>
+        <label>Board Size
+          <select id="setBoard">
+            <option value="18">Small</option>
+            <option value="22">Medium</option>
+            <option value="28">Large</option>
+          </select>
+        </label>
+        <label>Theme
+          <select id="setTheme">
+            <option value="neon">Neon</option>
+            <option value="midnight">Midnight</option>
+            <option value="mint">Mint</option>
+          </select>
+        </label>
+        <label class="row"><input id="setMotion" type="checkbox" /> Reduced Motion</label>
+        <label class="row"><input id="setSound" type="checkbox" /> Sound Enabled</label>
+        <div class="menu-grid two">
+          <button id="btnSaveSettings" class="btn primary">Save</button>
+          <button class="btn" data-close="settingsMenu">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="pauseMenu" class="overlay hidden">
+      <div class="menu-card panel">
+        <h2>Paused</h2>
+        <div class="menu-grid">
+          <button id="btnResume" class="btn primary">Resume</button>
+          <button id="btnRestart" class="btn">Restart</button>
+          <button id="btnToMenu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="gameOverMenu" class="overlay hidden">
+      <div class="menu-card panel">
+        <h2>Game Over</h2>
+        <p id="goSummary"></p>
+        <div class="menu-grid">
+          <button id="btnAgain" class="btn primary">Play Again</button>
+          <button id="btnModePick" class="btn">Choose Mode</button>
+          <button id="btnGoMenu" class="btn">Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="helpMenu" class="overlay hidden">
+      <div class="menu-card panel">
+        <h2>Controls</h2>
+        <ul>
+          <li>Move: Arrow keys or WASD</li>
+          <li>Pause: P or button</li>
+          <li>Menu navigation: keyboard/tab/touch</li>
+          <li>Mobile: Swipe on board or use arrows</li>
+        </ul>
+        <button class="btn" data-close="helpMenu">Back</button>
+      </div>
+    </section>
+
+    <section id="creditsMenu" class="overlay hidden">
+      <div class="menu-card panel">
+        <h2>Credits</h2>
+        <p>Designed and coded as a full-feature arcade snake in vanilla JS.</p>
+        <button class="btn" data-close="creditsMenu">Back</button>
+      </div>
+    </section>
+
+    <section id="statsMenu" class="overlay hidden">
+      <div class="menu-card panel">
+        <h2>Player Stats</h2>
+        <div id="statsContent" class="stats"></div>
+        <button class="btn" data-close="statsMenu">Back</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
